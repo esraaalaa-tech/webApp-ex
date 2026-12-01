@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: #222;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.page {
+    max-width: 500px;
+    margin: auto;
+}
+
+h1 {
+    color: white;
+}
+
+.datetime {
+    color: white;
+    margin-bottom: 20px;
+}
+
+#date {
+    font-size: 18px;
+}
+
+#time {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.box {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #d4d4d4;
+    border-radius: 12px;
+}
+
+.box h2 {
+    color: #123775;
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+}
+
+form input,
+form select {
+    width: 85%;
+    padding: 9px;
+    border: 1px solid gray;
+    font-size: 16px;
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+
+.add-button {
+    display: block;
+    margin: 15px auto 0;
+    padding: 10px 20px;
+    background-color: #123775;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.add-button:hover {
+    background-color: #243b55;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border: 1px solid #d4d4d4;
+}
+
+th {
+    background-color: #e9edf2;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 320px;
+    margin: 20px auto;
+}

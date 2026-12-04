@@ -1,10 +1,48 @@
-
 var form = document.getElementById("expenseForm");
 var list = document.getElementById("list");
 
 var API_URL = "http://localhost:3000/api/expenses";
 
 var expenses = [];
+
+// Percent labels drawn on each slice
+var percentLabels = {
+    id: "percentLabels",
+    afterDatasetsDraw: function(chart) {
+
+        var ctx = chart.ctx;
+        var meta = chart.getDatasetMeta(0);
+        var values = chart.data.datasets[0].data;
+
+        var total = values.reduce(function(sum, value) {
+            return sum + Number(value);
+        }, 0);
+
+        if (!total) {
+            return;
+        }
+
+        meta.data.forEach(function(arc, index) {
+
+            var percent = (Number(values[index]) / total) * 100;
+
+            if (percent < 5) {
+                return;
+            }
+
+            var position = arc.tooltipPosition();
+
+            ctx.save();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 14px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(Math.round(percent) + "%", position.x, position.y);
+            ctx.restore();
+
+        });
+    }
+};
 
 // Create Chart
 var chart = new Chart(document.getElementById("expenseChart"), {
@@ -20,6 +58,39 @@ var chart = new Chart(document.getElementById("expenseChart"), {
                 "#9b59b6"
             ]
         }]
+    },
+    plugins: [percentLabels],
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    usePointStyle: true,
+                    pointStyle: "circle",
+                    boxWidth: 10,
+                    boxHeight: 10,
+                    padding: 15
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+
+                        var values = context.dataset.data;
+
+                        var total = values.reduce(function(sum, value) {
+                            return sum + Number(value);
+                        }, 0);
+
+                        var percent = total
+                            ? Math.round((Number(context.parsed) / total) * 100)
+                            : 0;
+
+                        return " " + Number(context.parsed).toFixed(2) +
+                            " (" + percent + "%)";
+                    }
+                }
+            }
+        }
     }
 });
 
